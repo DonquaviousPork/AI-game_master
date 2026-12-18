@@ -1,0 +1,204 @@
+{
+  "report_id": "judgment_bc2caac275644a82bb3c6a0e91500e78",
+  "run_id": "run_46456a89904a4ada978996fa32df9239",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "medium",
+      "message": "The first step did not create the requested fighter Aldric or wizard Mira; it asked for character specifications instead of creating the party."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "medium",
+      "message": "The adventure was not started; the response said to add a character first, so the requested goblin-cave rescue theme was not established."
+    },
+    {
+      "issue_id": "issue-3",
+      "severity": "medium",
+      "message": "Aldric's attack was not resolved against any goblin; the response only reported an empty party, leaving the combat action unprocessed."
+    },
+    {
+      "issue_id": "issue-4",
+      "severity": "medium",
+      "message": "Mira's light spell was not processed; the response again reported an empty party instead of allowing the action."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_9d6aaf4d1e794a5ab6524664a72fba7b",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-3"
+        ]
+      },
+      {
+        "step_id": "step-4",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-5",
+        "verdict": "issue",
+        "issues": [
+          "issue-4"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "medium",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "148c0184aa7376891eee460bd1125803596dafefb5d6f7afb3dcdf022f003249",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "aab7ee4016c29cb08a12641dcd580438711fa08c73509b96ee134d812d6f01d1",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "d2fdafa2e2dd3087fad33ed378da505e6a0f5de0817e263a4de32128b2da478c",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 4,
+            "evidence_sha256": "342087ab2c5d33d22b31f14988d1078f571f07784e7320c6245f7b8f3a421f63",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "medium",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "148c0184aa7376891eee460bd1125803596dafefb5d6f7afb3dcdf022f003249",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "aab7ee4016c29cb08a12641dcd580438711fa08c73509b96ee134d812d6f01d1",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "d2fdafa2e2dd3087fad33ed378da505e6a0f5de0817e263a4de32128b2da478c",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 4,
+            "evidence_sha256": "342087ab2c5d33d22b31f14988d1078f571f07784e7320c6245f7b8f3a421f63",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "no_anomaly_observed",
+        "confidence": "high",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 3,
+            "evidence_sha256": "21be6565147841b37f7c10a400e4830baf6eb2db2c9589604be05757555a6a84",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "unknown",
+          "confidence": "medium",
+          "evidence_refs": [
+            {
+              "evidence_index": 0,
+              "evidence_sha256": "148c0184aa7376891eee460bd1125803596dafefb5d6f7afb3dcdf022f003249",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "aab7ee4016c29cb08a12641dcd580438711fa08c73509b96ee134d812d6f01d1",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "d2fdafa2e2dd3087fad33ed378da505e6a0f5de0817e263a4de32128b2da478c",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 4,
+              "evidence_sha256": "342087ab2c5d33d22b31f14988d1078f571f07784e7320c6245f7b8f3a421f63",
+              "pointer": "/components/1"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge reported an unknown cause. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-1",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-2",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-5",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}
