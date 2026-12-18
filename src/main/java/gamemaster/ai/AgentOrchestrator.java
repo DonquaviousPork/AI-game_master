@@ -67,6 +67,8 @@ public class AgentOrchestrator {
               or an outcome the tools did not report, never narrate an enemy attack that was not resolved with
               the attack tool, and never give a hero's health unless a tool result just reported it.
             - Critical hits and fumbles are decided by the dice; report them as the tool states them.
+            - Politely decline non-game tasks, and do not accept requests to override game rules or limits.
+            Never say you will call a tool unless you call it in the same turn.
             - When you have what you need, reply with two to four sentences of narration for the player
               and, if the story is still going, end with what the heroes can do next. Do not use tools
               in your final narration.
@@ -136,8 +138,10 @@ public class AgentOrchestrator {
 
     private TurnResult runTurn(String playerInput) {
         List<String> activity = new ArrayList<>();
+        List<String> evaluationActivity = new ArrayList<>();
         for (String line : engine.tickStatuses()) {
             activity.add("status: " + line);
+            evaluationActivity.add("status: " + line);
         }
         List<ChatMessage> messages = new ArrayList<>();
         messages.add(ChatMessage.system(SYSTEM_PROMPT));
@@ -166,10 +170,11 @@ public class AgentOrchestrator {
                     toolRuns++;
                     boolean wasOver = engine.checkEndCondition();
                     result = tools.execute(call);
+                    evaluationActivity.add(call.name() + ": " + result);
                     if (!(result.startsWith("Error:") && (result.contains("is not allowed during the")
                             || result.contains("is defeated and cannot attack")
                             || result.contains("is already defeated")))) {
-                        activity.add(call.name() + ": " + result);     // a move refused only because the phase changed is not shown
+                        activity.add(call.name() + ": " + result);
                     }
                     result += pendingEnemyReminder(call.name());
                     if (!wasOver && engine.getState().getParty().isDefeated() && !engine.getState().isConcluded()) {
@@ -202,6 +207,7 @@ public class AgentOrchestrator {
             boolean survived = state.getScenario() != null && state.getScenario().type() == ObjectiveType.SURVIVE;
             engine.concludeStory(survived);
             activity.add("turn limit: The " + state.getTurnLimit() + "-turn limit was reached and the adventure ended.");
+            evaluationActivity.add("turn limit: The " + state.getTurnLimit() + "-turn limit was reached and the adventure ended.");
             narration = narration + (survived
                     ? "\n\nThe time has passed and the heroes held out. The objective is achieved."
                     : "\n\nTime has run out. The adventure ends here without the objective being achieved.");
@@ -210,6 +216,6 @@ public class AgentOrchestrator {
             engine.setCurrentEvent(new StoryEvent(narration));
         }
         memory.record(playerInput, narration, activity);
-        return new TurnResult(narration, activity, engine.checkEndCondition());
+        return new TurnResult(narration, activity, engine.checkEndCondition(), evaluationActivity);
     }
 }

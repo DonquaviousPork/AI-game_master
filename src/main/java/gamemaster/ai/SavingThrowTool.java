@@ -49,8 +49,10 @@ public class SavingThrowTool implements Tool {
         int difficulty = args.has("difficulty") ? JsonFields.number(args, "difficulty", MIN_DIFFICULTY, MAX_DIFFICULTY) : 12;
         int damage = args.has("damage_on_fail") ? JsonFields.number(args, "damage_on_fail", 0, MAX_DAMAGE) : 0;
         String hazard = args.has("hazard") && !args.get("hazard").isJsonNull() ? args.get("hazard").getAsString() : null;
+        int hpBefore = who.getHealth();
         String result = engine.resolveAction(new SavingThrowAction(who, stat, difficulty, damage, hazard)).summary();
         return result + " " + who.getName() + " now has " + who.getHealth() + "/" + who.getMaxHealth()
+                + " HP (HP " + hpBefore + " -> " + who.getHealth() + ")"
                 + " HP. Phase: " + engine.getState().getPhase().name() + ".";
     }
 }

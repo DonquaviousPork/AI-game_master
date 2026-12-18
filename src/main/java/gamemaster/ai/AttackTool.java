@@ -61,6 +61,7 @@ public class AttackTool implements Tool {
                 effect = null;      // this monster already used an effect this turn; the attack still happens
             }
         }
+        int hpBefore = target.getHealth();
         String result;
         try {
             result = engine.resolveAction(new AttackAction(attacker, weapon, target, effect)).summary();
@@ -71,8 +72,9 @@ public class AttackTool implements Tool {
             throw e;
         }
         String hp = target.isAlive()
-                ? " " + target.getName() + " now has " + target.getHealth() + "/" + target.getMaxHealth() + " HP."
-                : "";
+                ? " " + target.getName() + " now has " + target.getHealth() + "/" + target.getMaxHealth()
+                        + " HP (HP " + hpBefore + " -> " + target.getHealth() + ")."
+                : " " + target.getName() + " HP " + hpBefore + " -> 0/" + target.getMaxHealth() + " (defeated).";
         return result + hp + " Phase: " + state.getPhase().name() + ".";
     }
 }

@@ -13,15 +13,10 @@ import java.util.Map;
  */
 public record LLMConfig(String apiKey, String model, String baseUrl) {
 
-    public static final String DEFAULT_BASE_URL = "https://api.groq.com/openai/v1";
-
     public LLMConfig {
         apiKey = require(apiKey, "LLM_API_KEY");
         model = require(model, "LLM_MODEL");
-        if (baseUrl == null || baseUrl.isBlank()) {
-            baseUrl = DEFAULT_BASE_URL;
-        }
-        baseUrl = baseUrl.trim().replaceAll("/+$", "");
+        baseUrl = baseUrl == null ? "" : baseUrl.trim().replaceAll("/+$", "");
     }
 
     private static String require(String value, String name) {
@@ -80,6 +75,7 @@ public record LLMConfig(String apiKey, String model, String baseUrl) {
                 values.put(key, fromEnv);
             }
         }
+        require(values.get("LLM_BASE_URL"), "LLM_BASE_URL");
         return new LLMConfig(values.get("LLM_API_KEY"), values.get("LLM_MODEL"), values.get("LLM_BASE_URL"));
     }
 

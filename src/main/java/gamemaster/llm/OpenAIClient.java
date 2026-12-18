@@ -17,8 +17,7 @@ import java.util.Objects;
 import java.util.function.LongConsumer;
 
 /**
- * Adapter for any OpenAI-compatible chat-completions endpoint (Groq, OpenRouter,
- * Gemini's compatibility layer, OpenAI itself). It translates our ChatMessage
+ * Adapter for an OpenAI-compatible chat-completions endpoint. It translates our ChatMessage
  * list to that JSON format and the reply back to plain text.
  */
 public class OpenAIClient implements LLMClient {

@@ -16,3 +16,5 @@ out/
 # Local save files
 saves/
 dist/
+
+result.txt

@@ -12,23 +12,16 @@ built on the same `GameFacade`.
 ## Prerequisites
 - JDK 17 or newer
 - Maven 3.9 or newer
-- An API key for an OpenAI-compatible LLM service. Any service with a
-  chat-completions endpoint works (the examples below use Groq and OpenAI).
+- Credentials for an OpenAI-compatible LLM service with a chat-completions endpoint.
 
 ## Setup
 1. Clone the repository and open it in your IDE (or a terminal).
 2. Copy `.env.example` to `.env`.
-3. Edit `.env` and enter your own values. Example for Groq:
+3. Edit `.env` and enter your own values for your chosen OpenAI-compatible provider:
    ```
    LLM_API_KEY=your key here
-   LLM_MODEL=openai/gpt-oss-120b
-   LLM_BASE_URL=https://api.groq.com/openai/v1
-   ```
-   Example for OpenAI:
-   ```
-   LLM_API_KEY=your key here
-   LLM_MODEL=gpt-4o-mini
-   LLM_BASE_URL=https://api.openai.com/v1
+   LLM_MODEL=your model name
+   LLM_BASE_URL=https://your-provider.example/v1
    ```
    `.env` is listed in `.gitignore`. Never commit it, and never put a real key
    in `.env.example`.
@@ -76,6 +69,34 @@ comes from the model, the `[rules]` lines come from the engine. Standard input a
 
 To check that your key and model work without playing, run `gamemaster.ai.LiveCheck`
 from your IDE. It makes one real model call and prints a generated scenario.
+
+### Evaluation session
+
+KUMA runs the agent with `java -jar my-agent.jar --eval-session`. The process reads
+UTF-8 JSON Lines until stdin reaches EOF and keeps one game alive for all Inputs in
+that Case. Each request has `id`, `input` and `otlp`; each response is one JSON line
+with the matching `id`, the actual answer in `output`, and
+`telemetry_export_ok` (`false` unless trace delivery is verified). Stdout contains
+only response JSON; diagnostics go to stderr.
+
+Build the jar from this repository with `mvn package`. Set `LLM_API_KEY`,
+`LLM_MODEL` and `LLM_BASE_URL` in the PowerShell environment before Docker runs;
+KUMA credentials are supplied to the Python runner, not the Java agent. From
+`course-demo`, copy the built jar, build the template image and run a local
+preflight (which does not submit a KUMA Case):
+
+```powershell
+Copy-Item <repo-path>\target\AIGameMaster.jar .\my-agent.jar
+docker build -t java-agent-eval:course .
+$env:PREFLIGHT_INPUTS = '["/add Fighter Brenna","/start haunted grove","Brenna studies the goblin"]'
+docker run --rm -e PREFLIGHT_INPUTS -e LLM_API_KEY -e LLM_MODEL -e LLM_BASE_URL `
+  --mount "type=bind,source=$($PWD.Path)/results,target=/results" `
+  java-agent-eval:course python preflight.py
+```
+
+Use `README.md` together with the template's `READ-ME-FIRST.txt` and `KUMA-Guide.pdf`
+for the full course workflow. The bundled template example should be run first
+from `course-demo` as described in `READ-ME-FIRST.txt`.
 
 ## Double-click version (Windows)
 Run `build-exe.bat` from the project folder (needs the JDK and Maven). It builds

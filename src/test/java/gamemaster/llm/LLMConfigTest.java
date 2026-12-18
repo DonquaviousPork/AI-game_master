@@ -20,20 +20,26 @@ class LLMConfigTest {
     }
 
     @Test
-    void loadsFromAFileAndUsesTheDefaultBaseUrl() throws Exception {
+    void loadsFromAFileAndRequiresAnExplicitProviderBaseUrl() throws Exception {
         Path f = Files.createTempFile("env", ".test");
-        Files.writeString(f, "LLM_API_KEY=k1\nLLM_MODEL=m1\n");
+        Files.writeString(f, "LLM_API_KEY=k1\nLLM_MODEL=m1\nLLM_BASE_URL=https://example.invalid/v1\n");
         LLMConfig c = LLMConfig.load(f, Map.of());
         assertEquals("k1", c.apiKey());
         assertEquals("m1", c.model());
-        assertEquals(LLMConfig.DEFAULT_BASE_URL, c.baseUrl());
+        assertEquals("https://example.invalid/v1", c.baseUrl());
         Files.delete(f);
+    }
+
+    @Test
+    void baseUrlCannotBeOmittedOrInheritedFromAProviderDefault() {
+        assertThrows(LLMException.class, () -> LLMConfig.load(Path.of("missing.env"),
+                Map.of("LLM_API_KEY", "k", "LLM_MODEL", "m")));
     }
 
     @Test
     void environmentVariablesOverrideTheFile() throws Exception {
         Path f = Files.createTempFile("env", ".test");
-        Files.writeString(f, "LLM_API_KEY=fromfile\nLLM_MODEL=m1\n");
+        Files.writeString(f, "LLM_API_KEY=fromfile\nLLM_MODEL=m1\nLLM_BASE_URL=https://example.invalid/v1\n");
         LLMConfig c = LLMConfig.load(f, Map.of("LLM_API_KEY", "fromenv"));
         assertEquals("fromenv", c.apiKey());
         Files.delete(f);

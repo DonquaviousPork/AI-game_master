@@ -30,7 +30,15 @@ public class HealPartyTool implements Tool {
     @Override
     public String execute(JsonObject args) {
         Combatant caster = Lookup.find(engine.getState(), JsonFields.text(args, "caster"));
+        var hpBefore = engine.getState().getParty().getCharacters().stream()
+                .filter(gamemaster.model.Character::isAlive)
+                .collect(java.util.stream.Collectors.toMap(gamemaster.model.Character::getName,
+                        gamemaster.model.Character::getHealth, (a, b) -> a, java.util.LinkedHashMap::new));
         String result = engine.resolveAction(new HealAction(caster)).summary();
-        return result + " Phase: " + engine.getState().getPhase().name() + ".";
+        String hp = engine.getState().getParty().getCharacters().stream().filter(c -> hpBefore.containsKey(c.getName()))
+                .map(c -> c.getName() + " HP " + hpBefore.get(c.getName()) + " -> " + c.getHealth() + "/" + c.getMaxHealth())
+                .collect(java.util.stream.Collectors.joining("; "));
+        return result + (hp.isEmpty() ? "" : " HP changes: " + hp + ".")
+                + " Phase: " + engine.getState().getPhase().name() + ".";
     }
 }
